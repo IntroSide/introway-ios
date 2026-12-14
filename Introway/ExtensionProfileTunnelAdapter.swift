@@ -223,7 +223,7 @@ public final class ExtensionProfileTunnelAdapter: ObservableObject, IntrowayTunn
     /// 优先 urltest 组的 selected（自动选优结果）；没有 urltest 组时
     /// 沿 selector 链跟随 selected 直到具体节点。
     /// 延迟取该节点在任意组中的 urlTestDelay（毫秒，0 视为未知）。
-    static func currentNode(groups: [OutboundGroup]?) -> (name: String?, latencyMs: Int?) {
+    static func currentNode(groups: [Library.OutboundGroup]?) -> (name: String?, latencyMs: Int?) {
         guard let groups, !groups.isEmpty else { return (nil, nil) }
 
         func latencyMs(forTag tag: String) -> Int? {
