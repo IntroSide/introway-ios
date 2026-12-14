@@ -80,16 +80,37 @@ jobs:
       - name: 无签名编译 SFI（generic iOS）
         run: |
           set -o pipefail
+          ls -d /Applications/Xcode*.app || true
+          # Xcode 26.6 在全新解析包图时偶发崩溃（IDESwiftPackageCore
+          # sortedInsert: insertObjects count 30 vs index set 29，
+          # run 49209276291）。先单独解析（崩溃后 checkout 已落盘，
+          # 重试通常可过），再禁用自动解析编译，避免二次触发。
+          for attempt in 1 2 3; do
+            echo "==> resolvePackageDependencies attempt $attempt"
+            if xcodebuild -resolvePackageDependencies \
+                -project sing-box.xcodeproj \
+                -scheme SFI \
+                -skipMacroValidation \
+                -skipPackagePluginValidation \
+                2>&1 | tee -a xcodebuild.log; then
+              break
+            fi
+            if [ "$attempt" = "3" ]; then
+              echo "resolvePackageDependencies failed 3 times"
+              exit 1
+            fi
+          done
           xcodebuild build \
             -project sing-box.xcodeproj \
             -scheme SFI \
             -configuration Debug \
             -destination 'generic/platform=iOS' \
+            -disableAutomaticPackageResolution \
             -skipMacroValidation \
             -skipPackagePluginValidation \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            2>&1 | tee xcodebuild.log
+            2>&1 | tee -a xcodebuild.log
 
       - name: 失败时上传构建日志
         if: failure()
