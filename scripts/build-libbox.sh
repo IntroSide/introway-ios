@@ -51,7 +51,7 @@ fail() {
     exit 1
 }
 
-echo "==> Libbox 构建：核心 $CORE_VERSION，Go $GO_VERSION，gomobile $GOMOBILE_VERSION"
+echo "==> Libbox 构建：核心 ${CORE_VERSION}，Go ${GO_VERSION}，gomobile $GOMOBILE_VERSION"
 echo "    工程根：$PROJECT_ROOT"
 
 # ---------------------------------------------------------------------------
@@ -60,14 +60,14 @@ echo "    工程根：$PROJECT_ROOT"
 [ "$(uname -s)" = "Darwin" ] || fail "Libbox 的 Apple 切片只能在 macOS 上构建，当前系统是 $(uname -s)。请在 Mac 或 GitHub Actions macos runner 上运行。"
 command -v xcodebuild >/dev/null 2>&1 || fail "找不到 xcodebuild。请先安装 Xcode，并运行 sudo xcode-select -s /Applications/Xcode.app 选中它。"
 command -v git >/dev/null 2>&1 || fail "找不到 git。请先运行 xcode-select --install 安装命令行工具。"
-command -v go >/dev/null 2>&1 || fail "找不到 Go。请安装 Go $GO_VERSION（https://go.dev/dl/），或在 CI 里用 actions/setup-go 装 $GO_VERSION。"
+command -v go >/dev/null 2>&1 || fail "找不到 Go。请安装 Go ${GO_VERSION}（https://go.dev/dl/），或在 CI 里用 actions/setup-go 装 ${GO_VERSION}。"
 
 INSTALLED_GO="$(go version | sed -E 's/^go version go([0-9]+\.[0-9]+\.[0-9]+).*/\1/')"
-echo "    本机 Go：$INSTALLED_GO（要求 $GO_VERSION）"
+echo "    本机 Go：${INSTALLED_GO}（要求 ${GO_VERSION}）"
 # 版本比较：要求 >= GO_VERSION（核心 go.mod/toolchain 固定，低了必然失败；
 # 高了只警告不拦截，但产物与上游固定工具链可能有差异）。
 version_ge() { [ "$(printf '%s\n%s\n' "$2" "$1" | sort -V | head -n1)" = "$2" ]; }
-version_ge "$INSTALLED_GO" "$GO_VERSION" || fail "Go 版本太低：本机 $INSTALLED_GO，要求 >= $GO_VERSION。请升级 Go 后重试（不要靠 GOTOOLCHAIN 自动下载，脚本已将其锁定为 local 以保证可复现）。"
+version_ge "$INSTALLED_GO" "$GO_VERSION" || fail "Go 版本太低：本机 ${INSTALLED_GO}，要求 >= ${GO_VERSION}。请升级 Go 后重试（不要靠 GOTOOLCHAIN 自动下载，脚本已将其锁定为 local 以保证可复现）。"
 [ "$INSTALLED_GO" = "$GO_VERSION" ] || echo "    ⚠️  Go 版本与固定值 $GO_VERSION 不完全一致，继续构建；正式发布请用 $GO_VERSION 复现。"
 
 # 锁定工具链，禁止 Go 自动下载别的版本（与上游 Makefile 的 GOTOOLCHAIN=local 一致）
@@ -100,9 +100,9 @@ fi
 # ---------------------------------------------------------------------------
 # 3. 安装 gomobile（SagerNet fork，版本由核心 Makefile 固定）
 # ---------------------------------------------------------------------------
-echo "==> 安装 gomobile $GOMOBILE_VERSION（make lib_install）"
+echo "==> 安装 gomobile ${GOMOBILE_VERSION}（make lib_install）"
 make -C "$CORE_DIR" lib_install \
-    || fail "gomobile 安装失败。常见原因：网络拉不到 Go 模块，或 Go 版本不对（本机 $INSTALLED_GO，要求 $GO_VERSION）。"
+    || fail "gomobile 安装失败。常见原因：网络拉不到 Go 模块，或 Go 版本不对（本机 ${INSTALLED_GO}，要求 ${GO_VERSION}）。"
 export PATH="$(go env GOPATH)/bin:$PATH"
 command -v gomobile >/dev/null 2>&1 || fail "gomobile 装完仍不在 PATH 里（$(go env GOPATH)/bin）。检查 GOPATH 设置后重试。"
 command -v gobind >/dev/null 2>&1 || fail "gobind 不在 PATH 里，build_libbox 需要它。检查 make lib_install 输出后重试。"
@@ -184,5 +184,5 @@ fi
 
 echo ""
 echo "✅ Libbox 就绪：$XCFRAMEWORK_DEST"
-echo "   核心 $CORE_VERSION（commit $(git -C "$CORE_DIR" rev-parse --short HEAD)）/ Go $INSTALLED_GO / gomobile $GOMOBILE_VERSION"
+echo "   核心 ${CORE_VERSION}（commit $(git -C "$CORE_DIR" rev-parse --short HEAD)）/ Go $INSTALLED_GO / gomobile $GOMOBILE_VERSION"
 echo "   下一步：xcodebuild build -scheme SFI -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO"
