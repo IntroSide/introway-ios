@@ -18,11 +18,12 @@ set -euo pipefail
 # ---------------------------------------------------------------------------
 # 固定版本（升级时只改这里，并同步 .github/workflows/build-ios.yml 的 Go 版本）
 # ---------------------------------------------------------------------------
-# 核心版本：固定到核心 main 的 commit（2026-12-13），与客户端固定 commit
+# 核心版本：固定到核心 testing 的 commit 699650c5（2026-12-14，"Unify
+# connection queries and search in libbox"），与客户端固定 commit
 # e2bc06de（2026-12-14）同期。原先用的 v1.15.0-beta.1（2026-12-12）仍是
 # gomobile 构建，缺 sing-ffi Swift 绑定符号，已弃用（见文件头）。
 CORE_REPO="https://github.com/SagerNet/sing-box.git"
-CORE_VERSION="debff34a0d9820cee1e8f48e378af86ac4a13d9b"
+CORE_VERSION="699650c56b6268432bda5ecea7e8dfb58cc95176"
 # Go 版本：核心在 beta.1 前的提交 "Update Go to 1.27.5"（2026-12-12）固定；
 # 1.15 线最低要求 Go 1.26.11（alpha.14 发布说明）。
 GO_VERSION="1.27.5"
