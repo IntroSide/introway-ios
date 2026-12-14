@@ -1,0 +1,80 @@
+# 路引 Introway — iOS 无签名编译验证
+#
+# 目的：推到 GitHub 后自动验证「Libbox 自建 + SFI scheme 编译」全链路，
+# 报错由 Muse 看日志修，Jay 只测试不调试。
+#
+# 额度纪律（IntroSide 组织 GitHub Actions 额度曾耗尽）：
+# - 只在 push main 与手动触发时跑，不跑 PR、不跑定时；
+# - concurrency 取消同分支旧运行，避免排队烧额度；
+# - 单 job、无矩阵。
+name: Build iOS (unsigned)
+
+on:
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+
+concurrency:
+  group: build-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    # macos-26 镜像默认 Xcode 26.x（iOS 26 SDK）；工程 objectVersion=70
+    # 且含 iOS 26.2 部署目标的 target，需要新 Xcode。不要用 macos-latest
+    # 浮动标签，避免镜像迁移时工具链悄悄变化。
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - name: Checkout（含 Runestone 子模块）
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: 显示 Xcode 版本
+        run: |
+          xcodebuild -version
+          xcode-select -p
+
+      # Go 版本与 scripts/build-libbox.sh 顶部 GO_VERSION 保持一致
+      # （核心 v1.15.0-beta.1 固定 Go 1.27.5）。
+      - name: 安装 Go 1.27.5
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.5"
+
+      - name: 构建 Libbox.xcframework
+        run: |
+          set -o pipefail
+          bash scripts/build-libbox.sh 2>&1 | tee build-libbox.log
+
+      # 无签名编译：没有开发者账号也能验证工程完整性。
+      # -skipMacroValidation / -skipPackagePluginValidation 为上游
+      # Makefile build_ios 的既有标志，命令行构建时保留。
+      - name: 无签名编译 SFI（generic iOS）
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project sing-box.xcodeproj \
+            -scheme SFI \
+            -configuration Debug \
+            -destination 'generic/platform=iOS' \
+            -skipMacroValidation \
+            -skipPackagePluginValidation \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            2>&1 | tee xcodebuild.log
+
+      - name: 失败时上传构建日志
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs-${{ github.run_number }}
+          path: |
+            build-libbox.log
+            xcodebuild.log
+          if-no-files-found: ignore
+          retention-days: 7

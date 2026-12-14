@@ -1,0 +1,990 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路引 Introway"
+          }
+        }
+      },
+      "shouldTranslate" : true
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路引 Introway"
+          }
+        }
+      },
+      "shouldTranslate" : true
+    },
+    "NSCameraUsageDescription" : {
+      "comment" : "Privacy - Camera Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يلزم الوصول إلى الكاميرا لمسح رموز QR واستيراد ملفات التعريف."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Необходим е достъп до камерата за сканиране на QR кодове за импортиране на профили."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "প্রোফাইল ইম্পোর্ট করার জন্য QR কোড স্ক্যান করতে ক্যামেরার অ্যাক্সেস প্রয়োজন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cal accés a la càmera per escanejar codis QR i importar perfils."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přístup k fotoaparátu je vyžadován ke skenování QR kódů pro import profilů."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameraadgang kræves for at scanne QR-koder til import af profiler."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für das Scannen von QR-Codes zum Importieren von Profilen ist Kamerazugriff erforderlich."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απαιτείται πρόσβαση στην κάμερα για τη σάρωση κωδικών QR ώστε να εισάγετε προφίλ."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Camera access is required to scan QR codes for importing profiles."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se necesita acceso a la cámara para escanear códigos QR e importar perfiles."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se requiere acceso a la cámara para escanear códigos QR e importar perfiles."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برای اسکن کدهای QR جهت وارد کردن پیکربندی‌ها، دسترسی به دوربین لازم است."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameran käyttöoikeus tarvitaan QR-koodien skannaamiseen profiilien tuomista varten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’accès à la caméra est requis pour scanner des codes QR afin d’importer des profils."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’accès à la caméra est requis pour numériser des codes QR afin d’importer des profils."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "પ્રોફાઇલ ઇમ્પોર્ટ કરવા માટે QR કોડ સ્કૅન કરવા કૅમેરાનો ઍક્સેસ જરૂરી છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נדרשת גישה למצלמה כדי לסרוק קודי QR לייבוא פרופילים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR कोड स्कैन करके प्रोफ़ाइल इम्पोर्ट करने के लिए कैमरे का ऐक्सेस आवश्यक है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pristup kameri potreban je za skeniranje QR kodova radi uvoza profila."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A profilok importálásához szükséges QR-kódok beolvasásához kamerahozzáférés szükséges."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akses kamera diperlukan untuk memindai kode QR guna mengimpor profil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "È richiesto l’accesso alla fotocamera per scansionare i codici QR e importare i profili."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロファイルを読み込むためにQRコードをスキャンするには、カメラへのアクセスが必要です。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Профильдерді импорттау үшін QR кодтарын сканерлеуге камераға қол жеткізу қажет."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಪ್ರೊಫೈಲ್‌ಗಳನ್ನು ಆಮದು ಮಾಡಲು QR ಕೋಡ್‌ಗಳನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಲು ಕ್ಯಾಮೆರಾ ಪ್ರವೇಶದ ಅಗತ್ಯವಿದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "프로필을 가져오기 위해 QR 코드를 스캔하려면 카메라 접근 권한이 필요합니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Norint nuskaityti QR kodus ir importuoti profilius, reikalinga prieiga prie kameros."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "പ്രൊഫൈലുകൾ ഇംപോർട്ട് ചെയ്യുന്നതിനായി QR കോഡുകൾ സ്കാൻ ചെയ്യാൻ ക്യാമറ ആക്‌സസ് ആവശ്യമാണ്."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR कोड स्कॅन करून प्रोफाइल इम्पोर्ट करण्यासाठी कॅमेरा ॲक्सेस आवश्यक आहे."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akses kamera diperlukan untuk mengimbas kod QR bagi mengimport profil."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameratilgang kreves for å skanne QR-koder for å importere profiler."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cameratoegang is vereist om QR-codes te scannen voor het importeren van profielen."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପ୍ରୋଫାଇଲ୍ ଇମ୍ପୋର୍ଟ କରିବା ପାଇଁ QR କୋଡ୍ ସ୍କାନ୍ କରିବାକୁ କ୍ୟାମେରା ଆକ୍ସେସ୍ ଆବଶ୍ୟକ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR ਕੋਡ ਸਕੈਨ ਕਰਕੇ ਪ੍ਰੋਫ਼ਾਈਲਾਂ ਇੰਪੋਰਟ ਕਰਨ ਲਈ ਕੈਮਰਾ ਐਕਸੈੱਸ ਲੋੜੀਂਦਾ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dostęp do aparatu jest wymagany do skanowania kodów QR w celu importowania profili."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O acesso à câmera é necessário para escanear códigos QR e importar perfis."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É necessário acesso à câmara para ler códigos QR e importar perfis."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accesul la cameră este necesar pentru a scana coduri QR în vederea importării profilurilor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для сканирования QR-кодов при импорте конфигураций требуется доступ к камере."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na skenovanie QR kódov pri importe profilov sa vyžaduje prístup ku kamere."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dostop do kamere je potreben za branje kod QR za uvoz profilov."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameraåtkomst krävs för att skanna QR-koder för import av profiler."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சுயவிவரங்களை இறக்குமதி செய்ய QR குறியீடுகளை ஸ்கேன் செய்வதற்கு கேமரா அணுகல் தேவை."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ప్రొఫైల్‌లను దిగుమతి చేసుకోవడానికి QR కోడ్‌లను స్కాన్ చేసేందుకు కెమెరా యాక్సెస్ అవసరం."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "จำเป็นต้องเข้าถึงกล้องเพื่อสแกนคิวอาร์โค้ดสำหรับการนำเข้าโปรไฟล์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profilleri içe aktarmak üzere QR kodlarını taramak için kamera erişimi gerekiyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступ до камери потрібен для сканування QR‑кодів під час імпорту профілів."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR کوڈ اسکین کر کے پروفائل امپورٹ کرنے کے لیے کیمرے تک رسائی درکار ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cần quyền truy cập camera để quét mã QR nhằm nhập hồ sơ."
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要取用相機以掃描二維碼並匯入設定檔。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要相机访问权限以扫描二维码来导入配置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要相機訪問權限以掃描二維碼來導入配置。"
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription" : {
+      "comment" : "Privacy - Local Network Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بصفتها منصة وكيل شاملة، تقوم Introway بضبط التوجيه وفقًا لتكوينك."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Като универсална прокси платформа, Introway конфигурира маршрутизирането според Вашата конфигурация."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "একটি সর্বজনীন প্রক্সি প্ল্যাটফর্ম হিসেবে Introway আপনার কনফিগারেশন অনুযায়ী রাউটিং কনফিগার করে।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com a plataforma de servidor intermediari universal, Introway configura l’encaminament segons la teva configuració."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jako univerzální proxy platforma konfiguruje Introway směrování podle vaší konfigurace."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Som en universel proxyplatform konfigurerer Introway routing i henhold til din konfiguration."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als universelle Proxy-Plattform konfiguriert Introway das Routing entsprechend deiner Konfiguration."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ως καθολική πλατφόρμα διακομιστή μεσολάβησης, το Introway διαμορφώνει τη δρομολόγηση σύμφωνα με τη διαμόρφωσή σας."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "As a universal proxy platform, Introway configures routing according to your configuration."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como plataforma proxy universal, Introway configura el enrutamiento según tu configuración."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como plataforma proxy universal, Introway configura el enrutamiento según tu configuración."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "به عنوان یک پلتفرم پروکسی همه‌منظوره، Introway مسیریابی را بر اساس پیکربندی شما تنظیم می‌کند."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yleiskäyttöisenä välityspalvelinalustana Introway määrittää reitityksen määrityksesi mukaisesti."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En tant que plateforme proxy universelle, Introway configure le routage selon votre configuration."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En tant que plateforme proxy universelle, Introway configure le routage selon votre configuration."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સાર્વત્રિક પ્રોક્સી પ્લૅટફૉર્મ તરીકે, Introway તમારા કૉન્ફિગરેશન અનુસાર રાઉટિંગ કૉન્ફિગર કરે છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כפלטפורמת פרוקסי אוניברסלית, Introway מגדירה את הניתוב בהתאם לתצורה שלך."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक सार्वभौमिक प्रॉक्सी प्लैटफ़ॉर्म के रूप में, Introway आपके कॉन्फ़िगरेशन के अनुसार रूटिंग कॉन्फ़िगर करता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kao univerzalna proxy platforma, Introway konfigurira usmjeravanje u skladu s vašom konfiguracijom."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Univerzális proxyplatformként a Introway az Ön konfigurációjának megfelelően állítja be az útválasztást."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sebagai platform proksi universal, Introway mengonfigurasi perutean sesuai dengan konfigurasi Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come piattaforma proxy universale, Introway configura l’instradamento in base alla tua configurazione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "汎用プロキシプラットフォームとして、Introwayは設定に応じてルーティングを構成します。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Әмбебап прокси платформасы ретінде Introway бағыттауды сіздің конфигурацияңызға сәйкес баптайды."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಸಾರ್ವತ್ರಿಕ ಪ್ರಾಕ್ಸಿ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಆಗಿ, Introway ನಿಮ್ಮ ಕಾನ್ಫಿಗರೇಶನ್‌ಗೆ ಅನುಗುಣವಾಗಿ ರೂಟಿಂಗ್ ಅನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "범용 프록시 플랫폼인 Introway는 사용자 구성에 따라 라우팅을 구성합니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaip universali tarpinio serverio platforma, „Introway” konfigūruoja maršrutizavimą pagal jūsų konfigūraciją."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഒരു സാർവത്രിക പ്രോക്സി പ്ലാറ്റ്‌ഫോം എന്ന നിലയിൽ, Introway നിങ്ങളുടെ കോൺഫിഗറേഷൻ അനുസരിച്ച് റൂട്ടിംഗ് കോൺഫിഗർ ചെയ്യുന്നു."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सार्वत्रिक प्रॉक्सी प्लॅटफॉर्म म्हणून, Introway तुमच्या कॉन्फिगरेशननुसार राउटिंग कॉन्फिगर करते."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sebagai platform proksi universal, Introway mengkonfigurasi penghalaan mengikut konfigurasi anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Som en universell proxyplattform konfigurerer Introway ruting i henhold til konfigurasjonen din."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als universeel proxyplatform configureert Introway de routering op basis van je configuratie."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଏକ ସାର୍ବଜନୀନ ପ୍ରକ୍ସି ପ୍ଲାଟଫର୍ମ ଭାବରେ, Introway ଆପଣଙ୍କ କନଫିଗରେସନ୍ ଅନୁଯାୟୀ ରାଉଟିଂ କନଫିଗର୍ କରେ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇੱਕ ਯੂਨੀਵਰਸਲ ਪ੍ਰੌਕਸੀ ਪਲੈਟਫਾਰਮ ਵਜੋਂ, Introway ਤੁਹਾਡੀ ਕੌਂਫਿਗਰੇਸ਼ਨ ਅਨੁਸਾਰ ਰਾਊਟਿੰਗ ਕੌਂਫਿਗਰ ਕਰਦਾ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jako uniwersalna platforma proxy, Introway konfiguruje routing zgodnie z Twoją konfiguracją."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como uma plataforma de proxy universal, o Introway configura o roteamento de acordo com a sua configuração."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como plataforma de proxy universal, o Introway configura o encaminhamento de acordo com a sua configuração."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ca platformă proxy universală, Introway configurează rutarea în funcție de configurarea dvs."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как универсальная прокси-платформа, Introway настраивает маршрутизацию в соответствии с вашей конфигурацией."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ako univerzálna proxy platforma konfiguruje Introway smerovanie podľa vašej konfigurácie."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kot univerzalna platforma posredniškega strežnika Introway konfigurira usmerjanje glede na vašo konfiguracijo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Som en universell proxyplattform konfigurerar Introway dirigering enligt din konfiguration."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உலகளாவிய ப்ராக்ஸி தளமாக, Introway உங்கள் உள்ளமைவுக்கு ஏற்ப ரூட்டிங்கை உள்ளமைக்கிறது."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "యూనివర్సల్ ప్రాక్సీ ప్లాట్‌ఫారమ్‌గా, Introway మీ కాన్ఫిగరేషన్ ప్రకారం రూటింగ్‌ను కాన్ఫిగర్ చేస్తుంది."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ในฐานะแพลตฟอร์มพร็อกซีสากล Introway จะกำหนดค่าการกำหนดเส้นทางตามการกำหนดค่าของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evrensel bir proxy platformu olan Introway, yönlendirmeyi konfigürasyonunuza göre ayarlar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Як універсальна проксі-платформа, Introway налаштовує маршрутизацію відповідно до вашої конфігурації."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ایک یونیورسل پراکسی پلیٹ فارم کے طور پر، Introway آپ کی کنفیگریشن کے مطابق راؤٹنگ ترتیب دیتا ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Là một nền tảng proxy đa năng, Introway định cấu hình định tuyến theo cấu hình của bạn."
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作為通用代理平台，Introway 會根據你的設定配置路由。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作为通用代理平台，Introway 会根据你的配置进行路由设置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作為通用代理平台，Introway 會根據你的配置進行路由設定。"
+          }
+        }
+      }
+    },
+    "Introway Profile" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملف تعريف Introway"
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Профил на Introway"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway প্রোফাইল"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfil de Introway"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil Introway"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway-profil"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway-Profil"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προφίλ Introway"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfil de Introway"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfil de Introway"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پیکربندی Introway"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway-profiili"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil Introway"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil Introway"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway પ્રોફાઇલ"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פרופיל Introway"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway प्रोफ़ाइल"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway profil"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway-profil"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil Introway"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profilo Introway"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introwayプロファイル"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway профилі"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway ಪ್ರೊಫೈಲ್"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway 프로필"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Introway” profilis"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway പ്രൊഫൈൽ"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway प्रोफाइल"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil Introway"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway-profil"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway-profiel"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway ପ୍ରୋଫାଇଲ୍"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway ਪ੍ਰੋਫ਼ਾਈਲ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil Introway"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfil do Introway"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfil do Introway"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil Introway"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Конфигурация Introway"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil Introway"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil Introway"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway-profil"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway சுயவிவரம்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway ప్రొఫైల్"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โปรไฟล์ Introway"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway Profili"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Профіль Introway"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway پروفائل"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hồ sơ Introway"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway 設定檔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway 配置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introway 配置"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}
