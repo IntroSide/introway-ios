@@ -111,9 +111,17 @@ command -v gobind >/dev/null 2>&1 || fail "gobind 不在 PATH 里，build_libbox
 # 4. 构建 Libbox.xcframework（核心 Makefile: lib_apple）
 # ---------------------------------------------------------------------------
 ln -sfn "$PROJECT_ROOT" "$APPLE_LINK"
-echo "==> 构建 Libbox.xcframework（make lib_apple，含 iOS/模拟器/tvOS/macOS 切片，耗时较长）"
-make -C "$CORE_DIR" lib_apple \
-    || fail "Libbox 构建失败。往上翻日志看第一条报错：常见是 Go/gomobile 版本问题或 Xcode 工具链问题。"
+# LIBBOX_PLATFORM 可缩小切片范围（如 CI 只需 ios,iossimulator，省 tvOS/macOS
+# 两份完整 Go 链接的时间）；不设则与上游 make lib_apple 一致建全部切片。
+if [ -n "${LIBBOX_PLATFORM:-}" ]; then
+    echo "==> 构建 Libbox.xcframework（platform=${LIBBOX_PLATFORM}）"
+    (cd "$CORE_DIR" && go run ./cmd/internal/build_libbox -target apple -platform "$LIBBOX_PLATFORM") \
+        || fail "Libbox 构建失败。往上翻日志看第一条报错：常见是 Go/gomobile 版本问题或 Xcode 工具链问题。"
+else
+    echo "==> 构建 Libbox.xcframework（make lib_apple，含 iOS/模拟器/tvOS/macOS 切片，耗时较长）"
+    make -C "$CORE_DIR" lib_apple \
+        || fail "Libbox 构建失败。往上翻日志看第一条报错：常见是 Go/gomobile 版本问题或 Xcode 工具链问题。"
+fi
 
 # ---------------------------------------------------------------------------
 # 5. 归位到工程引用路径 Frameworks/Libbox/

@@ -39,14 +39,28 @@ jobs:
           xcodebuild -version
           xcode-select -p
 
+      # Libbox 全切片构建在标准 runner 上超过 40 分钟。CI 只建 iOS +
+      # 模拟器切片，并缓存产物；核心版本或脚本变化时缓存自动失效。
+      - name: 缓存 Libbox
+        id: libbox-cache
+        uses: actions/cache@v4
+        with:
+          path: Frameworks/Libbox
+          key: libbox-v1.15.0-beta.1-ios-sim-${{ hashFiles('scripts/build-libbox.sh') }}
+
       # Go 版本与 scripts/build-libbox.sh 顶部 GO_VERSION 保持一致
       # （核心 v1.15.0-beta.1 固定 Go 1.27.5）。
       - name: 安装 Go 1.27.5
+        if: steps.libbox-cache.outputs.cache-hit != 'true'
         uses: actions/setup-go@v5
         with:
           go-version: "1.27.5"
+          cache: false
 
-      - name: 构建 Libbox.xcframework
+      - name: 构建 Libbox.xcframework（iOS + 模拟器）
+        if: steps.libbox-cache.outputs.cache-hit != 'true'
+        env:
+          LIBBOX_PLATFORM: ios,iossimulator
         run: |
           set -o pipefail
           bash scripts/build-libbox.sh 2>&1 | tee build-libbox.log
