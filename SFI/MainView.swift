@@ -119,6 +119,10 @@ struct MainView: View {
         }
     }
 
+    // Introway 修改（2026-12-13）：补 @available(iOS 16.0, *)。toolbar 内的
+    // if 依赖 ToolbarContentBuilder.buildIf（iOS 16+），SFI 部署目标 15.0
+    // 下编译报错；调用方本就都在 iOS 16+/18+ 分支内。
+    @available(iOS 16.0, *)
     private func sidebarPageContent(for page: NavigationPage, remoteControlInToolbar: Bool) -> some View {
         NavigationStackCompat {
             pageContent(for: page)
