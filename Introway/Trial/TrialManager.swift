@@ -224,7 +224,7 @@ public final class TrialManager: ObservableObject {
             return nil
         }
         do {
-            let tokenData = try await withCheckedThrowingContinuation { continuation in
+            let tokenData: Data = try await withCheckedThrowingContinuation { continuation in
                 DCDevice.current.generateToken { data, error in
                     if let error {
                         continuation.resume(throwing: error)
