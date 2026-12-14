@@ -104,9 +104,9 @@ ls -la "$PACKAGE_DIR" | sed 's/^/    /'
 [ -f "$PACKAGE_DIR/Package.swift" ] \
     || fail "sing-ffi 没有生成 $PACKAGE_DIR/Package.swift，产物结构与预期不符，看上面目录清单。"
 # xcframework 位置随 sing-ffi 版本可能在包根或子目录，定位后供切片校验用。
-XCFRAMEWORK_DEST="$(find "$PACKAGE_DIR" -maxdepth 3 -name 'Libbox.xcframework' -type d | head -n 1)"
+XCFRAMEWORK_DEST="$(find "$PACKAGE_DIR" -maxdepth 3 -name '*.xcframework' -type d | head -n 1)"
 [ -n "$XCFRAMEWORK_DEST" ] \
-    || fail "Frameworks/Libbox 里找不到 Libbox.xcframework，看上面目录清单。"
+    || fail "Frameworks/Libbox 里找不到 *.xcframework，看上面目录清单。"
 
 # ---------------------------------------------------------------------------
 # 6. 校验切片：必须有 iOS 真机 arm64 + iOS 模拟器切片
