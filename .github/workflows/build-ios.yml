@@ -13,9 +13,18 @@ on:
   push:
     branches: [main, dev]
   workflow_dispatch:
+    inputs:
+      configuration:
+        description: "构建配置（默认 Debug；Release 仅手动触发验证）"
+        required: true
+        default: Debug
+        type: choice
+        options:
+          - Debug
+          - Release
 
 concurrency:
-  group: build-ios-${{ github.ref }}
+  group: build-ios-${{ github.ref }}-${{ inputs.configuration || 'Debug' }}
   cancel-in-progress: true
 
 permissions:
@@ -74,7 +83,7 @@ jobs:
       # 无签名编译：没有开发者账号也能验证工程完整性。
       # -skipMacroValidation / -skipPackagePluginValidation 为上游
       # Makefile build_ios 的既有标志，命令行构建时保留。
-      - name: 无签名编译 SFI（generic iOS）
+      - name: 无签名编译 SFI（generic iOS，${{ inputs.configuration || 'Debug' }}）
         run: |
           set -o pipefail
           ls -d /Applications/Xcode*.app || true
@@ -100,7 +109,7 @@ jobs:
           xcodebuild build \
             -project sing-box.xcodeproj \
             -scheme SFI \
-            -configuration Debug \
+            -configuration "${{ inputs.configuration || 'Debug' }}" \
             -destination 'generic/platform=iOS' \
             -disableAutomaticPackageResolution \
             -skipMacroValidation \
