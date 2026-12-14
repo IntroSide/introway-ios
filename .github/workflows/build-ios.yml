@@ -46,7 +46,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: Frameworks/Libbox
-          key: libbox-v1.15.0-beta.1-ios-sim-${{ hashFiles('scripts/build-libbox.sh') }}
+          key: libbox-v1.15.0-beta.1-ios-sim-v2
 
       # Go 版本与 scripts/build-libbox.sh 顶部 GO_VERSION 保持一致
       # （核心 v1.15.0-beta.1 固定 Go 1.27.5）。
@@ -64,6 +64,15 @@ jobs:
         run: |
           set -o pipefail
           bash scripts/build-libbox.sh 2>&1 | tee build-libbox.log
+
+      # 显式保存缓存：job 后续失败时 actions/cache 的 post 步骤会被跳过，
+      # Libbox 产物不能因此丢掉重建。
+      - name: 保存 Libbox 缓存
+        if: steps.libbox-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: Frameworks/Libbox
+          key: libbox-v1.15.0-beta.1-ios-sim-v2
 
       # 无签名编译：没有开发者账号也能验证工程完整性。
       # -skipMacroValidation / -skipPackagePluginValidation 为上游

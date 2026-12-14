@@ -154,7 +154,7 @@ fi
 if [ ! -f "$PACKAGE_DIR/Package.swift" ]; then
     echo "==> 生成 $PACKAGE_DIR/Package.swift（本地包包装）"
     cat > "$PACKAGE_DIR/Package.swift" <<'SWIFT'
-// swift-tools-version:5.7
+// swift-tools-version:5.9
 // 由 scripts/build-libbox.sh 生成：把自建的 Libbox.xcframework 包装成本地
 // Swift Package，供 sing-box.xcodeproj 的 Frameworks/Libbox 引用使用。
 // 平台最低版本与工程部署目标一致（iOS 15.0 / macOS 13.0 / tvOS 17.0）。
