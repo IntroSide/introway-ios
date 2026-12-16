@@ -55,13 +55,40 @@ public struct IntrowaySubscriptionView: View {
                     }
                 }
 
+                Section(header: Text("付费说明")) {
+                    explanationRow(
+                        title: "下载费 $2.99，只付一次",
+                        body: "包含全部工具功能、导入自己的订阅不限量（不另外收费），以及自营节点每台设备免费试用 15 分钟（只能试一次）。"
+                    )
+                    explanationRow(
+                        title: "自营节点订阅另收费",
+                        body: "基础版 $4.99/月、高级版 $7.99/月，年付更优惠（以上为建议价，待定）。不订阅也能一直用导入的自己的订阅。"
+                    )
+                    explanationRow(
+                        title: "怎么付钱",
+                        body: "全部通过 Apple App Store 付款。下载费在购买 App 时付；订阅在 App 内点开通即可，用你 Apple ID 绑定的付款方式扣款（Apple 账户余额或绑定的银行卡都可以），不用另外注册账号或绑卡。"
+                    )
+                    explanationRow(
+                        title: "续费与取消",
+                        body: "订阅到期自动续费，随时可以在 iPhone「设置 → 你的名字 → 订阅」里取消，取消后可用到本期结束。退款按 Apple 的政策在 App Store 申请。"
+                    )
+                }
+
+                Section {
+                    NavigationLink {
+                        IntrowayHelpView()
+                    } label: {
+                        Label("使用说明：怎么用、怎么买、自己的订阅怎么导入", systemImage: "book")
+                    }
+                }
+
                 Section {
                     Button("恢复购买") {
                         Task { await subscriptionManager.restorePurchases() }
                     }
                     .disabled(subscriptionManager.isPurchasing)
                 } footer: {
-                    Text("订阅通过 App Store 扣款，可在系统设置中取消自动续订。价格以 App Store 显示为准。")
+                    Text("价格为美元，实际以 App Store 显示为准。")
                 }
 
                 if let errorMessage = subscriptionManager.lastErrorMessage {
@@ -85,6 +112,18 @@ public struct IntrowaySubscriptionView: View {
             }
         }
         .navigationViewStyle(.stack)
+    }
+
+    private func explanationRow(title: String, body: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title)
+                .font(.subheadline)
+                .fontWeight(.semibold)
+            Text(body)
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+        }
+        .padding(.vertical, 2)
     }
 
     private func productRow(_ product: Product) -> some View {
