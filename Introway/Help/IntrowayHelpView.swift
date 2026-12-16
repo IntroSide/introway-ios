@@ -2,8 +2,9 @@
 //  IntrowayHelpView.swift
 //  路引 Introway — 业务层（Introway 新增文件，2026-12-16）
 //
-//  使用说明页：普通人语言，分三块——怎么使用、怎么购买
-//  我们的订阅、用自己的订阅（自备订阅）。文案与 UI 原型
+//  使用说明页：普通人语言，分四块——怎么使用、怎么购买
+//  我们的订阅、用自己的订阅（自备订阅）、没有非中国区
+//  Apple ID 怎么办。文案与 UI 原型
 //  prototype/index.html 的「使用说明」页保持一致。
 //
 
@@ -15,7 +16,7 @@ public struct IntrowayHelpView: View {
     public var body: some View {
         List {
             Section {
-                Text("不用懂技术，照着下面三步看就行。")
+                Text("不用懂技术，照着下面四步看就行。")
                     .font(.subheadline)
                     .foregroundColor(.secondary)
             }
@@ -55,6 +56,22 @@ public struct IntrowayHelpView: View {
                 note(
                     title: "提醒",
                     body: "选服务商看口碑，别贪太便宜的，跑路和限速的很多；订阅链接等于你的账号密码，不要发给别人、不要发到网上。"
+                )
+            }
+
+            Section(header: Text("四、没有非中国区 Apple ID 怎么办")) {
+                step("路引在中国区 App Store 里搜不到，需要用非中国区（比如美区）的 Apple ID 下载和付费。这是这类工具的普遍情况，不是路引独有的问题。")
+                note(
+                    title: "注册一个美区 Apple ID（大步骤）",
+                    body: "1. 用一个你自己的邮箱注册新的 Apple ID；2. 国家或地区选「美国」；3. 付款方式选「无」；4. 地址按页面要求填一个美国地址即可。注册好后，在 App Store 里退出原来的账号、登录这个美区账号，就能搜到并下载路引了。原来的账号和已买的 App 不受影响，随时可以切回去。"
+                )
+                note(
+                    title: "付费怎么付",
+                    body: "国内银行卡绑不了美区账号，常用办法是买美区礼品卡，把金额充值到这个 Apple ID 的余额里，再用余额买下载和订阅。兑换路径：打开 App Store → 点右上角头像 → 「兑换礼品卡或代码」→ 输入礼品卡上的代码，余额就到账了。"
+                )
+                note(
+                    title: "提醒",
+                    body: "礼品卡只从正规渠道买，价格明显低于面值的多半是骗局或黑卡，充了可能被苹果清零；也不要买别人卖的现成账号，卖家随时能找回密码，你买的 App 和订阅都会没，严重的还会连累手机。"
                 )
             }
         }
