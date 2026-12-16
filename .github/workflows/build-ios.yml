@@ -22,9 +22,17 @@ on:
         options:
           - Debug
           - Release
+      target:
+        description: "构建目标（device=真机编译验证；simulator=模拟器 .app 打包看 UI）"
+        required: true
+        default: device
+        type: choice
+        options:
+          - device
+          - simulator
 
 concurrency:
-  group: build-ios-${{ github.ref }}-${{ inputs.configuration || 'Debug' }}
+  group: build-ios-${{ github.ref }}-${{ inputs.configuration || 'Debug' }}-${{ inputs.target || 'device' }}
   cancel-in-progress: true
 
 permissions:
@@ -83,7 +91,9 @@ jobs:
       # 无签名编译：没有开发者账号也能验证工程完整性。
       # -skipMacroValidation / -skipPackagePluginValidation 为上游
       # Makefile build_ios 的既有标志，命令行构建时保留。
-      - name: 无签名编译 SFI（generic iOS，${{ inputs.configuration || 'Debug' }}）
+      - name: 无签名编译 SFI（${{ inputs.target || 'device' }}，${{ inputs.configuration || 'Debug' }}）
+        env:
+          BUILD_TARGET: ${{ inputs.target || 'device' }}
         run: |
           set -o pipefail
           ls -d /Applications/Xcode*.app || true
@@ -106,17 +116,46 @@ jobs:
               exit 1
             fi
           done
+          if [ "$BUILD_TARGET" = "simulator" ]; then
+            DESTINATION='generic/platform=iOS Simulator'
+          else
+            DESTINATION='generic/platform=iOS'
+          fi
           xcodebuild build \
             -project sing-box.xcodeproj \
             -scheme SFI \
             -configuration "${{ inputs.configuration || 'Debug' }}" \
-            -destination 'generic/platform=iOS' \
+            -destination "$DESTINATION" \
+            -derivedDataPath build/DerivedData \
             -disableAutomaticPackageResolution \
             -skipMacroValidation \
             -skipPackagePluginValidation \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             2>&1 | tee -a xcodebuild.log
+
+      # 模拟器 .app 打包：Jay 在 MacBook 的 Xcode 模拟器里拖入看 UI。
+      # 无签名、隧道不可用，仅界面预览。
+      - name: 打包模拟器 .app
+        if: inputs.target == 'simulator'
+        run: |
+          set -euo pipefail
+          APP_PATH=$(find build/DerivedData/Build/Products -maxdepth 2 -name '*.app' -path '*iphonesimulator*' | head -n 1)
+          echo "app: $APP_PATH"
+          test -n "$APP_PATH"
+          test -f "$APP_PATH/Info.plist"
+          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" introway-simulator.zip
+          ls -lh introway-simulator.zip
+          unzip -l introway-simulator.zip | head -n 20
+
+      - name: 上传模拟器 .app artifact
+        if: inputs.target == 'simulator'
+        uses: actions/upload-artifact@v4
+        with:
+          name: introway-simulator
+          path: introway-simulator.zip
+          if-no-files-found: error
+          retention-days: 14
 
       - name: 失败时上传构建日志
         if: failure()
